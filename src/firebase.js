@@ -1,21 +1,19 @@
-import firebase from "firebase/compat/app";
-import "firebase/compat/auth";
-import 'firebase/compat/firestore';
+import { initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: "sign-language-web-app-e2b56.firebaseapp.com",
-  projectId: "sign-language-web-app-e2b56",
-  storageBucket: "sign-language-web-app-e2b56.firebasestorage.app",
+  authDomain: "sign-language-vision.firebaseapp.com",
+  projectId: "sign-language-vision",
+  storageBucket: "sign-language-vision.firebasestorage.app",
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGE_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
+// Initialize Firebase Core
+const app = initializeApp(firebaseConfig);
 
-firebase.initializeApp(firebaseConfig);
-
-const auth = firebase.auth();
-const db = firebase.firestore();
-
-export { firebase, auth, db};
-
+// Initialize modern modular services
+export const auth = getAuth(app);
+export const db = getFirestore(app);

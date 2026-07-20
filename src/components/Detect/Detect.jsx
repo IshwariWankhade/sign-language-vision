@@ -108,6 +108,7 @@ const Detect = () => {
         ...prevData,
         {
           SignDetected: results.gestures[0][0].categoryName,
+          DetectedScore: results.gestures[0][0].score,
         },
       ]);
 
@@ -147,22 +148,31 @@ const Detect = () => {
       ).toFixed(2);
 
       // Remove empty values
-      const nonEmptyData = detectedData.filter(
-        (data) => data.SignDetected !== "" && data.DetectedScore !== ""
-      );
+      // Remove empty values safely
+const nonEmptyData = detectedData.filter(
+  (data) => data && data.SignDetected && data.SignDetected !== ""
+);
 
-      //to filter continous same signs in an array
-      const resultArray = [];
-      let current = nonEmptyData[0];
+// Fallback: If no signs were captured at all, stop here so we don't push empty sets
+if (nonEmptyData.length === 0) {
+  setWebcamRunning(false);
+  cancelAnimationFrame(requestRef.current);
+  setCurrentImage(null);
+  alert("No gestures were clearly detected. Try practicing a bit longer before stopping!");
+  return;
+}
 
-      for (let i = 1; i < nonEmptyData.length; i++) {
-        if (nonEmptyData[i].SignDetected !== current.SignDetected) {
-          resultArray.push(current);
-          current = nonEmptyData[i];
-        }
-      }
+// to filter continuous same signs in an array
+const resultArray = [];
+let current = nonEmptyData[0];
 
-      resultArray.push(current);
+for (let i = 1; i < nonEmptyData.length; i++) {
+  if (nonEmptyData[i].SignDetected !== current.SignDetected) {
+    resultArray.push(current);
+    current = nonEmptyData[i];
+  }
+}
+resultArray.push(current);
 
       //calculate count for each repeated sign
       const countMap = new Map();
@@ -207,23 +217,27 @@ const Detect = () => {
     dispatch,
   ]);
 
-  useEffect(() => {
-    async function loadGestureRecognizer() {
+ useEffect(() => {
+  async function loadGestureRecognizer() {
+    try {
       const vision = await FilesetResolver.forVisionTasks(
         "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
       );
       const recognizer = await GestureRecognizer.createFromOptions(vision, {
         baseOptions: {
-          modelAssetPath:
-            import.meta.env.VITE_MODEL_URL,
+          // Providing a direct public link to Google's pre-trained gesture model
+          modelAssetPath: "https://storage.googleapis.com/mediapipe-tasks/gesture_recognizer/gesture_recognizer.task",
         },
         numHands: 2,
         runningMode: runningMode,
       });
       setGestureRecognizer(recognizer);
+    } catch (error) {
+      console.error("Failed to load MediaPipe Gesture Recognizer:", error);
     }
-    loadGestureRecognizer();
-  }, [runningMode]);
+  }
+  loadGestureRecognizer();
+}, [runningMode]);
 
   return (
     <>

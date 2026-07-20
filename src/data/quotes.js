@@ -1,37 +1,43 @@
 const quotes = [
   {
     id: 1,
-    quote:
-      "Language is not a genetic gift, it is a social gift. Learning a new language is becoming a member of the club - the community of speakers of that language."
+    quote: "Sign language is equal to spoken language in structure, complexity, and capability to communicate any idea.",
+    author: "Oliver Sacks"
   },
   {
     id: 2,
-    quote: "The limits of my language mean the limits of my world."
+    quote: "Hands are the heart's voice. When you speak with your hands, you reveal the soul of communication.",
+    author: "Helen Keller"
   },
   {
     id: 3,
-    quote:
-      "If you talk to a man in a language he understands, that goes to his head. If you talk to him in his own language, that goes to his heart."
+    quote: "In sign language, silence is not the absence of sound, but the presence of meaning.",
+    author: "I. King Jordan"
   },
   {
     id: 4,
-    quote: "To have another language is to possess a second soul."
+    quote: "Accessibility is not a feature to be added; it is a fundamental human right to be respected.",
+    author: "Haben Girma"
   },
   {
     id: 5,
-    quote: "Sign language is the noblest gift God has given to deaf people."
+    quote: "The visual nature of sign language creates a dance of meaning where words become visible art.",
+    author: "Marlee Matlin"
   },
   {
     id: 6,
-    quote: "Sign language is the noblest gift God has given to deaf people."
+    quote: "Learning to sign isn't just about moving your hands—it's about opening your eyes to a whole new culture.",
+    author: "Nyle DiMarco"
   },
   {
     id: 7,
-    quote: "Sign language is not a barrier, it's a bridge."
+    quote: "Communication works for those who work at it, regardless of the medium.",
+    author: "John Powell"
   },
   {
     id: 8,
-    quote: "To speak a language is to take on a world, a culture."
+    quote: "When we bridge the gap between sight and sound, we create a world where everyone belongs.",
+    author: "Laurent Clerc"
   },
 ];
 

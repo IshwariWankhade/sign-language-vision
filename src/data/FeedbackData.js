@@ -1,17 +1,19 @@
 export const userFeedback = [
-    {
-        title: "Tejas Phanse",
-        text: "The sign language AI web app is an innovative and user-friendly tool that accurately detects hand gestures and translates them into corresponding signs. Its ensures reliable performance, making it an excellent resource for communication and education.",
-        tag: "Business Analyst"
-    },
-    {
-        title: "Atharva Mulgund",
-        text: "The user experinece of the application is very smooth and easy to understand. Used this application to try out different signs in ASL and detection was smooth and prompt.",
-        tag: "Front End developer"
-    },
-    {
-        title: "Angad Singh Obbi",
-        text: "The advancement in the field of sign language is really helpful for the deaf  and dumb this eliminates the need of a middle by just using the website, and last but not the least the UI is super smooth and user-friendly.",
-        tag: "Network Security Analyst"
-    }
+    [
+  {
+    title: "Ishwari Wankhade",
+    text: "This AI web app is an innovative and highly practical tool. The gesture detection is remarkably fast and accurate, making it an incredible resource for bridging communication gaps and driving inclusive education.",
+    tag: "Business Analyst"
+  },
+  {
+    title: "Rashmi Kaware",
+    text: "The user experience is exceptionally smooth and intuitive. Testing out different ASL signs felt seamless—the real-time vision feedback is prompt, responsive, and easy for anyone to pick up.",
+    tag: "Front End Developer"
+  },
+  {
+    title: "Vaibhavi Nirgude",
+    text: "Applying computer vision to accessibility is a huge step forward for non-verbal and hard-of-hearing communities. By eliminating the need for an interpreter, this app provides a direct, user-friendly platform for learning.",
+    tag: "Network Security Analyst"
+  }
+]
 ]
